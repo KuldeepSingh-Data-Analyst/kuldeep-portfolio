@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kuldeep Singh — Data Analyst & Python Developer</title>
+<meta name="description" content="Freelance Data Analyst — Python, SQL, Excel, Power BI. Turning messy data into clear decisions.">
+<style>
+  :root{
+    --bg:#0b1020; --card:#131a2e; --card2:#18213a;
+    --text:#e8edf7; --muted:#9aa8c2; --accent:#5b8cff; --accent2:#33d6a6;
+    --border:#233053;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg); color:var(--text); line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1000px;margin:0 auto;padding:0 22px}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:50;background:rgba(11,16,32,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+  .logo{font-weight:800;letter-spacing:.3px;font-size:17px}
+  .logo span{color:var(--accent)}
+  .nav-links{display:flex;gap:20px;font-size:14px}
+  .nav-links a{color:var(--muted);text-decoration:none;transition:.2s}
+  .nav-links a:hover{color:var(--text)}
+  @media(max-width:640px){.nav-links{display:none}}
+
+  /* HERO */
+  header.hero{padding:80px 0 60px;position:relative;overflow:hidden}
+  header.hero::before{
+    content:"";position:absolute;inset:-40% -10% auto auto;width:600px;height:600px;
+    background:radial-gradient(circle,rgba(91,140,255,.22),transparent 65%);pointer-events:none;
+  }
+  .badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--accent2);
+    background:rgba(51,214,166,.1);border:1px solid rgba(51,214,166,.3);
+    padding:6px 14px;border-radius:999px;margin-bottom:22px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--accent2);box-shadow:0 0 12px var(--accent2)}
+  h1{font-size:clamp(34px,6vw,56px);line-height:1.1;letter-spacing:-1.5px;font-weight:800}
+  h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .tagline{font-size:clamp(16px,2.2vw,20px);color:var(--muted);margin-top:18px;max-width:640px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+  .btn{padding:13px 24px;border-radius:11px;font-weight:600;font-size:15px;text-decoration:none;transition:.2s;display:inline-block}
+  .btn-primary{background:var(--accent);color:#06122e}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(91,140,255,.35)}
+  .btn-ghost{border:1px solid var(--border);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* STATS */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:46px}
+  .stat{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px}
+  .stat b{display:block;font-size:26px;font-weight:800;color:var(--accent2)}
+  .stat span{font-size:13px;color:var(--muted)}
+
+  /* SECTION */
+  section{padding:70px 0;border-top:1px solid var(--border)}
+  .sec-label{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:10px}
+  h2{font-size:clamp(24px,4vw,34px);letter-spacing:-.6px;font-weight:800;margin-bottom:14px}
+  .lead{color:var(--muted);max-width:720px;margin-bottom:34px}
+
+  /* SKILLS */
+  .skills{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{background:var(--card2);border:1px solid var(--border);border-radius:9px;padding:9px 15px;font-size:14px;color:var(--text)}
+  .chip b{color:var(--accent)}
+
+  /* PROJECTS */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;transition:.25s;display:flex;flex-direction:column}
+  .card:hover{transform:translateY(-4px);border-color:var(--accent)}
+  .card h3{font-size:18px;margin-bottom:8px;font-weight:700}
+  .card p{color:var(--muted);font-size:14.5px;margin-bottom:16px;flex:1}
+  .metric{display:inline-block;font-size:13px;font-weight:700;color:var(--accent2);
+    background:rgba(51,214,166,.1);border:1px solid rgba(51,214,166,.3);
+    border-radius:7px;padding:5px 11px;margin-bottom:14px;align-self:flex-start}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+  .tag{font-size:12px;color:var(--muted);background:rgba(255,255,255,.04);border-radius:6px;padding:4px 9px}
+  .card a{color:var(--accent);text-decoration:none;font-size:14px;font-weight:600}
+  .card a:hover{text-decoration:underline}
+
+  /* SERVICES */
+  .svc{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px}
+  .svc h3{font-size:17px;margin-bottom:8px}
+  .svc ul{list-style:none;color:var(--muted);font-size:14px}
+  .svc li{padding:4px 0 4px 20px;position:relative}
+  .svc li::before{content:"▸";position:absolute;left:0;color:var(--accent)}
+  .price{margin-top:14px;font-weight:700;color:var(--accent2);font-size:15px}
+
+  /* CONTACT */
+  .contact{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:36px;text-align:center}
+  .contact h2{margin-bottom:10px}
+  .contact p{color:var(--muted);max-width:520px;margin:0 auto 26px}
+  .contact-links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+  footer{padding:34px 0;color:var(--muted);font-size:13.5px;text-align:center;border-top:1px solid var(--border)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <div class="logo">Kuldeep<span>.dev</span></div>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="badge"><span class="dot"></span> Available for freelance projects</div>
+    <h1>Turning messy data<br>into <span class="grad">clear decisions.</span></h1>
+    <p class="tagline">I'm Kuldeep Singh — a Data Analyst &amp; Python developer. I build dashboards, automate reports, and clean data so businesses can act on it.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#contact">Hire me</a>
+      <a class="btn btn-ghost" href="https://github.com/YOUR-USERNAME" target="_blank" rel="noopener">View GitHub</a>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>₹62K+</b><span>Revenue analysed in sample report</span></div>
+      <div class="stat"><b>3</b><span>Portfolio projects shipped</span></div>
+      <div class="stat"><b>48h</b><span>Typical delivery time</span></div>
+      <div class="stat"><b>100%</b><span>Clean, documented code</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="services">
+  <div class="wrap">
+    <div class="sec-label">Services</div>
+    <h2>What I can do for you</h2>
+    <p class="lead">Fixed-scope projects with clear deliverables — no guesswork, no hidden time.</p>
+    <div class="grid">
+      <div class="svc">
+        <h3>📊 Excel &amp; Sheets Automation</h3>
+        <ul>
+          <li>Formula &amp; pivot table setup</li>
+          <li>Auto-updating reports</li>
+          <li>Macros / VBA where needed</li>
+          <li>Print-ready formatting</li>
+        </ul>
+        <div class="price">From ₹1,500 / project</div>
+      </div>
+      <div class="svc">
+        <h3>🐍 Python Data Analysis</h3>
+        <ul>
+          <li>Data cleaning &amp; merging</li>
+          <li>Summary stats &amp; charts</li>
+          <li>Readable report (PDF/Word)</li>
+          <li>Reusable documented script</li>
+        </ul>
+        <div class="price">From ₹2,000 / project</div>
+      </div>
+      <div class="svc">
+        <h3>📈 Power BI / Looker Dashboard</h3>
+        <ul>
+          <li>Data connection &amp; cleanup</li>
+          <li>KPI cards &amp; trend charts</li>
+          <li>Filters by date / region / category</li>
+          <li>Walkthrough screenshots</li>
+        </ul>
+        <div class="price">From ₹3,500 / project</div>
+      </div>
+      <div class="svc">
+        <h3>🗄️ SQL Queries &amp; Reporting</h3>
+        <ul>
+          <li>Joins, aggregations, window functions</li>
+          <li>Report-ready query sets</li>
+          <li>Plain-language explanation</li>
+        </ul>
+        <div class="price">From ₹1,200 / project</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-label">Portfolio</div>
+    <h2>Selected work</h2>
+    <p class="lead">Real projects with real numbers — every one has the code and the output report.</p>
+    <div class="grid">
+
+      <div class="card">
+        <div class="metric">₹62,320 revenue analysed</div>
+        <h3>Sales Analysis Report</h3>
+        <p>A retail business had 30 orders across 4 regions and 7 products — no idea which region or product actually makes money. I cleaned the data, excluded cancelled orders, and built a region/product/month revenue breakdown with 5 actionable insights.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Data cleaning</span><span class="tag">Reporting</span></div>
+        <a href="samples/01-sales-analysis/sales_report.md" target="_blank" rel="noopener">View report →</a>
+      </div>
+
+      <div class="card">
+        <div class="metric">₹81,134 stock value tracked</div>
+        <h3>Inventory Dashboard</h3>
+        <p>A small shop tracked 10 SKUs in a spreadsheet with no reorder alerts. I built the inventory table with closing stock, status flags and stock value — flagging 3 items for immediate reorder and identifying slow movers.</p>
+        <div class="tags"><span class="tag">KPIs</span><span class="tag">Excel / Power BI</span><span class="tag">Inventory</span></div>
+        <a href="samples/02-inventory-dashboard/dashboard_report.md" target="_blank" rel="noopener">View report →</a>
+      </div>
+
+      <div class="card">
+        <div class="metric">11 rows → 10 clean rows</div>
+        <h3>Data Cleaning Script</h3>
+        <p>A customer CSV with mixed date formats, currency strings, duplicates, missing emails and invalid values. I normalised everything, removed 1 duplicate, and flagged 3 bad rows instead of silently deleting them — with a full audit log.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Validation</span><span class="tag">Audit log</span></div>
+        <a href="samples/03-data-cleaning/cleaning_log.md" target="_blank" rel="noopener">View log →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-label">Skills</div>
+    <h2>Tools I work with</h2>
+    <p class="lead">Everything below is something I've actually used in a project, not just read about.</p>
+    <div class="skills">
+      <div class="chip"><b>Python</b> — Pandas, NumPy, Matplotlib</div>
+      <div class="chip"><b>SQL</b> — joins, aggregation, window functions</div>
+      <div class="chip"><b>Excel</b> — pivots, Power Query, formulas</div>
+      <div class="chip"><b>Power BI</b> — dashboards, KPIs</div>
+      <div class="chip"><b>Looker Studio</b> — reports</div>
+      <div class="chip"><b>Data cleaning</b> — validation, dedupe, audit</div>
+      <div class="chip"><b>Reporting</b> — insights in plain language</div>
+      <div class="chip"><b>Git / GitHub</b> — versioned, documented code</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <div class="sec-label">Get in touch</div>
+      <h2>Have a data problem?</h2>
+      <p>Send me a sample of your data and what you want to know — I'll reply within 24 hours with a fixed price and timeline.</p>
+      <div class="contact-links">
+        <a class="btn btn-primary" href="mailto:YOUR-EMAIL@example.com">Email me</a>
+        <a class="btn btn-ghost" href="https://wa.me/919999999999" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn btn-ghost" href="https://linkedin.com/in/YOUR-LINKEDIN" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-ghost" href="https://github.com/YOUR-USERNAME" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 Kuldeep Singh — Data Analyst &amp; Python Developer. Built from scratch.</div>
+</footer>
+
+</body>
+</html>
