@@ -1,0 +1,11 @@
+SKU,Product,Category,Opening Stock,Sold,Closing Stock,Reorder Level,Status,Unit Cost,Stock Value
+SKU-001,Notebook,Stationery,200,62,138,50,OK,28,3864
+SKU-002,Pen Set,Stationery,150,44,106,40,OK,70,7420
+SKU-003,Bluetooth Speaker,Electronics,40,10,30,15,OK,1200,36000
+SKU-004,USB Cable,Electronics,120,65,55,30,OK,90,4950
+SKU-005,Water Bottle,Home,80,26,54,25,OK,200,10800
+SKU-006,Desk Lamp,Home,30,14,16,10,OK,480,7680
+SKU-007,Phone Case,Electronics,90,33,57,20,OK,140,7980
+SKU-008,Stapler,Stationery,60,52,8,15,REORDER,55,440
+SKU-009,Extension Board,Electronics,25,21,4,10,REORDER,320,1280
+SKU-010,Cushion Cover,Home,45,41,4,12,REORDER,180,720
