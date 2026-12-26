@@ -1,0 +1,12 @@
+customer_id,name,city,email,signup_date,amount
+101,  Rahul Sharma ,Delhi,rahul.sharma@mail.com,05/01/2026,"1,200"
+102,Priya Verma,MUMBAI,priya.verma@mail.com,07/01/2026,850
+103,amit kumar,Bangalore,amit.kumar@mail.com,2026-01-09,1500
+101,  Rahul Sharma ,Delhi,rahul.sharma@mail.com,05/01/2026,"1,200"
+104,Neha Gupta,Pune,,12/01/2026,600
+105,S. Iyer,Chennai,s.iyer@mail.com,15/01/2026,
+106,"Kumar, Anil",Hyderabad,anil.kumar@mail.com,18/01/2026,2200
+107,Deepa R.,Kochi,deepa@mail.com,20/01/2026,300
+108,RAHUL SHARMA,Delhi,rahul.sharma@mail.com,05/01/2026,"1,200"
+109,Sunita Devi,Lucknow,sunita@mail.com,22/01/2026,1750
+110,Vikas,YES,bad-email,25/01/2026,900
